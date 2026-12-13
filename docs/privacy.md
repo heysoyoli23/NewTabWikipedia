@@ -4,7 +4,7 @@ Folio Walk shows excerpts from Wikipedia™ in a Chrome new tab, an iOS reader a
 
 ## On your device
 
-The extension stores preferences, recent article data, queued entries and reading counters in this Chrome profile. The iOS app and its widget share preferences and cached content through an App Group. Reading lists and history, where enabled, stay in local app or browser storage. Folio Walk has no account sync. Your device or browser may include local data in backups.
+The extension stores preferences, recent article data, queued entries and reading counters in this Chrome profile. The iOS app and its widget share preferences and cached content through an App Group. Saved and Recent stay in local app or browser storage. You can remove bookmarks, pause recording and clear recent history. The current article, offline queue, widget snapshots and counts are separate from Recent and can remain after clearing it. Folio Walk has no account sync. Your device or browser may include local data in backups.
 
 Remove the extension to remove its local storage. On iOS, delete the app to remove its app data rather than offloading it. Your browser history, downloads and backups have their own controls.
 
