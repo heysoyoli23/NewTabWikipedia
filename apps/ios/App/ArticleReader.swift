@@ -56,7 +56,7 @@ struct ArticleBody: View {
             // Explore sits between the entry and the way out of it, so the
             // sections it opens read as part of the page, not a footer.
             exploreToggle
-                .padding(.top, 30)
+                .padding(.top, 10)
 
             if exploring {
                 SectionList(article: article, palette: palette) { open($0) }
