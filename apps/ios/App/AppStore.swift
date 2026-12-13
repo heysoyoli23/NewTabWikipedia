@@ -9,6 +9,7 @@ final class AppStore: ObservableObject {
     /// fetch is in flight is ignored rather than racing it.
     @Published var isFetching = false
     @Published var settings: SharedStore.Settings
+    private var linkFetch: Task<Void, Never>?
     @Published var stats: SharedStore.Stats
     /// Set when a widget tap routes an article URL into the app.
     @Published var linkedArticle: Article?
@@ -68,13 +69,23 @@ final class AppStore: ObservableObject {
     }
 
     func handleOpenURL(_ url: URL) {
-        // wikipedia-newtab://article/<pageId>
-        guard url.scheme == "wikipedia-newtab",
-              url.host == "article",
-              let pageId = Int(url.pathComponents.dropFirst().first ?? ""),
-              let found = SharedStore.cachedArticle(pageId: pageId)
-        else { return }
-        linkedArticle = found
+        // wikipedia-newtab://article/<edition>/<pageId> (legacy: article/<pageId>)
+        guard let route = ArticleRoute(url: url) else { return }
+        linkFetch?.cancel()
+        if let found = SharedStore.resolveArticle(route, preferredEdition: settings.language) {
+            linkedArticle = found
+            return
+        }
+        // Cache miss (evicted, or a link from an older widget): fetch the page.
+        let language = route.edition ?? settings.language
+        let entryLength = settings.entryLength
+        linkFetch = Task {
+            guard let fetched = try? await WikipediaClient.fetchArticle(
+                pageId: route.pageId, language: language, entryLength: entryLength), !Task.isCancelled
+            else { return }
+            SharedStore.cacheArticle(fetched)
+            linkedArticle = fetched
+        }
     }
 
     func markOpened() {
