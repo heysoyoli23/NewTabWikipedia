@@ -11,6 +11,12 @@ A checked box records work verified on the linked draft branch. Public release s
 - [x] Draft privacy, support and individual enrollment guidance.
 - [ ] Confirm name availability and verify the public privacy URL after merge.
 
+## Image sources · [PR #14](https://github.com/itstemo/NewTabWikipedia/pull/14)
+
+- [x] Link Chrome plates and the native zoom viewer to Commons file credits.
+- [x] Check thumbnail and original URL handling with Swift and Node fixtures.
+- [ ] Confirm credit requirements for each supported license, including widgets.
+
 ## 2. Chrome
 
 - [ ] Handle offline startup, retries, overlapping refills and settings changes.
