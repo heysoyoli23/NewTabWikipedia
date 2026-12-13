@@ -26,7 +26,7 @@ targets:
       properties:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        CFBundleDisplayName: Folio Walk
+        CFBundleDisplayName: Serendip
         CFBundleURLTypes:
           - CFBundleURLName: com.temo.wikipedia.newtab
             CFBundleURLSchemes: [wikipedia-newtab]
@@ -72,7 +72,7 @@ targets:
       properties:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        CFBundleDisplayName: Folio Walk
+        CFBundleDisplayName: Serendip
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
         UIAppFonts:

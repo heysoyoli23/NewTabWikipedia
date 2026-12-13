@@ -1,6 +1,6 @@
-# Folio Walk release checklist
+# Serendip release checklist
 
-Folio Walk is a working title. Suggested App Store subtitle — Discover Wikipedia articles. Check availability and review branding before commissioning store artwork. Keep the existing URL scheme and identifiers unless provisioning requires a migration.
+Serendip is the chosen name, pending availability checks. Keep "Wikipedia" out of store titles and icons; use it only in descriptions and the subtitle. Suggested App Store subtitle — Discover Wikipedia articles. Check availability and review branding before commissioning store artwork. Keep the existing URL scheme and identifiers unless provisioning requires a migration.
 
 ## Local checks
 

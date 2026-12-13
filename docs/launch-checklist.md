@@ -1,4 +1,4 @@
-# Folio Walk launch tracker
+# Serendip launch tracker
 
 A checked box records work verified on the linked draft branch. Public release still requires merging and testing the combined build. See [store and device checks](release.md) for the full procedure.
 

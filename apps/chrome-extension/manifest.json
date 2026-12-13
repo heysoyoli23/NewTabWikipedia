@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Folio Walk — Discover Wikipedia articles",
+  "name": "Serendip",
   "version": "2.0.0",
-  "description": "Every new tab is one page from the encyclopedia.",
+  "description": "Discover Wikipedia articles: every new tab is one page from the encyclopedia.",
   "author": "Oliver, Jose, Temo",
   "minimum_chrome_version": "108",
   "icons": {

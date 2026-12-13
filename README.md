@@ -1,4 +1,4 @@
-# Folio Walk
+# Serendip
 
 A small monorepo for two ways to discover a random Wikipedia article:
 

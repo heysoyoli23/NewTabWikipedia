@@ -7,8 +7,8 @@ trap 'rm -rf "$work"' EXIT
 xcodegen generate
 xcodebuild -quiet -scheme WikipediaNewTab -configuration Release \
   -destination 'generic/platform=iOS' -derivedDataPath "$work/build" \
-  -archivePath "$work/FolioWalk.xcarchive" CODE_SIGNING_ALLOWED=NO archive
-app="$work/FolioWalk.xcarchive/Products/Applications/WikipediaNewTab.app"
+  -archivePath "$work/Serendip.xcarchive" CODE_SIGNING_ALLOWED=NO archive
+app="$work/Serendip.xcarchive/Products/Applications/WikipediaNewTab.app"
 for bundle in "$app" "$app/PlugIns/WikipediaWidget.appex"; do
   plutil -lint "$bundle/PrivacyInfo.xcprivacy"
   plutil -convert xml1 -o "$work/manifest.plist" "$bundle/PrivacyInfo.xcprivacy"
