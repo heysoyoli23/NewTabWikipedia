@@ -53,14 +53,19 @@ struct ArticleBody: View {
                 .foregroundStyle(palette.text)
                 .textSelection(.enabled)
 
-            actions
+            // Explore sits between the entry and the way out of it, so the
+            // sections it opens read as part of the page, not a footer.
+            exploreToggle
                 .padding(.top, 30)
 
             if exploring {
                 SectionList(article: article, palette: palette) { open($0) }
                     .id(article.stableKey)
-                    .padding(.top, 18)
+                    .padding(.top, 8)
             }
+
+            actions
+                .padding(.top, 36)
         }
         .onChange(of: article.stableKey) { exploring = false }
         .fullScreenCover(item: $zoomedArticle) { article in
@@ -74,39 +79,39 @@ struct ArticleBody: View {
         }
     }
 
+    private var exploreToggle: some View {
+        Button {
+            withAnimation(.easeOut(duration: 0.2)) { exploring.toggle() }
+        } label: {
+            label(exploring ? "EXPLORE  ↑" : "EXPLORE  ↓", color: palette.muted)
+        }
+        .accessibilityLabel("Explore sections")
+        .accessibilityValue(exploring ? "Expanded" : "Collapsed")
+    }
+
     private var actions: some View {
         let saved = store.isSaved(article)
-        return VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 0) {
-                Button { open(article.url) } label: {
-                    label("READ ON WIKIPEDIA  →", color: palette.accent, underline: true)
-                }
-                .accessibilityLabel("Read on Wikipedia")
-                .accessibilityHint("Opens the article on Wikipedia")
-                .layoutPriority(1)
-
-                Spacer(minLength: 8)
-
-                Button { store.toggleSaved(article) } label: {
-                    icon(saved ? "bookmark.fill" : "bookmark", color: saved ? palette.accent : palette.muted)
-                }
-                .accessibilityLabel(saved ? "Saved" : "Save")
-                .accessibilityHint(saved ? "Removes this article from Saved" : "Keeps this article in your library")
-                .accessibilityAddTraits(saved ? .isSelected : [])
-
-                ShareLink(item: article.url, subject: Text(article.title)) {
-                    icon("square.and.arrow.up", color: palette.muted)
-                }
-                .accessibilityLabel("Share")
+        return HStack(spacing: 0) {
+            Button { open(article.url) } label: {
+                label("READ ON WIKIPEDIA  →", color: palette.accent, underline: true)
             }
+            .accessibilityLabel("Read on Wikipedia")
+            .accessibilityHint("Opens the article on Wikipedia")
+            .layoutPriority(1)
 
-            Button {
-                withAnimation(.easeOut(duration: 0.2)) { exploring.toggle() }
-            } label: {
-                label(exploring ? "EXPLORE  ↑" : "EXPLORE  ↓", color: palette.muted)
+            Spacer(minLength: 8)
+
+            Button { store.toggleSaved(article) } label: {
+                icon(saved ? "bookmark.fill" : "bookmark", color: saved ? palette.accent : palette.muted)
             }
-            .accessibilityLabel("Explore sections")
-            .accessibilityValue(exploring ? "Expanded" : "Collapsed")
+            .accessibilityLabel(saved ? "Saved" : "Save")
+            .accessibilityHint(saved ? "Removes this article from Saved" : "Keeps this article in your library")
+            .accessibilityAddTraits(saved ? .isSelected : [])
+
+            ShareLink(item: article.url, subject: Text(article.title)) {
+                icon("square.and.arrow.up", color: palette.muted)
+            }
+            .accessibilityLabel("Share")
         }
     }
 
