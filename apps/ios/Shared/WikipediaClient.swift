@@ -128,7 +128,9 @@ enum WikipediaClient {
             description: page.description?.trimmingCharacters(in: .whitespaces) ?? "",
             extract: trim(page.extract ?? "", to: entryLengths[entryLength] ?? 640),
             url: url,
-            imageURL: imageSource(page).flatMap(URL.init(string:))
+            imageURL: imageSource(page).flatMap(URL.init(string:)).flatMap {
+                MediaCredit.filePage(for: $0) == nil ? nil : $0
+            }
         )
     }
 
