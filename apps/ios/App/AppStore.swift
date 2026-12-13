@@ -77,10 +77,12 @@ final class AppStore: ObservableObject {
     func bootstrap() async {
         guard !bootstrapped else { return }
         bootstrapped = true
-        if discovery.current == nil, let saved = SharedStore.loadLatest() {
+        if discovery.current == nil, let saved = SharedStore.loadLatest(),
+           saved.url.host == "\(settings.language).wikipedia.org" {
             discovery.current = .init(item: saved, edition: edition) // pre-queue installs
         }
-        if let restored = discovery.current?.item {
+        if let entry = discovery.current, entry.edition == edition {
+            let restored = entry.item
             article = restored
             isLoading = false
             prefetch(edition)
@@ -149,7 +151,7 @@ final class AppStore: ObservableObject {
     }
 
     private func present(_ next: Article, edition: String) {
-        discovery.present(next, edition: edition)
+        discovery.present(next, edition: edition, recordHistory: !historyPaused)
         article = next
         canGoBack = discovery.canGoBack
         saveDiscovery()

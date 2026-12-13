@@ -136,6 +136,14 @@ test("bookmarks") {
     check(!library.isSaved(Item(id: "a")) && library.saved.count == 1, "toggled off")
 }
 
+test("paused discovery keeps only the current item") {
+    var state = DiscoveryState<Item>()
+    state.present(Item(id: "a"), edition: "en", recordHistory: false)
+    state.present(Item(id: "b"), edition: "en", recordHistory: false)
+    check(!state.canGoBack && state.seen.isEmpty, "no trail while paused")
+    check(state.current?.item.id == "b", "offline resume still works")
+}
+
 test("history records, dedupes, pauses, clears") {
     var library = Library<Item>()
     let t0 = Date(timeIntervalSince1970: 0)

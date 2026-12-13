@@ -71,7 +71,11 @@ struct DiscoveryState<Item: Keyed & Codable>: Codable {
         return next
     }
 
-    mutating func present(_ item: Item, edition: String) {
+    mutating func present(_ item: Item, edition: String, recordHistory: Bool = true) {
+        guard recordHistory else {
+            current = Entry(item: item, edition: edition)
+            return
+        }
         if let current {
             previous.append(current)
             previous = Array(previous.suffix(Self.previousLimit))
