@@ -61,8 +61,9 @@ function readJSON(key, fallback) {
 function writeJSON(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    /* quota or private mode: the page still works, it just refetches */
+    return false;
   }
 }
 
@@ -78,6 +79,7 @@ const readConsumed = () => readList(CONSUMED_KEY);
 const historyPaused = () => readJSON(RECENT_PAUSED_KEY, false) === true;
 
 function recordConsumed(entry) {
+  if (historyPaused()) return;
   writeJSON(CONSUMED_KEY, [...readConsumed(), R.idOf(entry)].slice(-CONSUMED_LIMIT));
 }
 
@@ -353,7 +355,7 @@ const canGoBack = () => backStack.some((entry) => R.idOf(entry) !== R.idOf(curre
 /* Every route onto the page goes through here. `fresh` entries come off the
  * queue and count as encountered; revisits (Previous, the library) do not. */
 function show(entry, { stale = false, fresh = false, back = false } = {}) {
-  if (!back && current && R.idOf(current) !== R.idOf(entry)) {
+  if (!historyPaused() && !back && current && R.idOf(current) !== R.idOf(entry)) {
     backStack.push(current);
     if (backStack.length > BACK_LIMIT) backStack.shift();
   }
@@ -378,7 +380,15 @@ function toggleSave() {
   if (!current) return;
   const list = readList(SAVED_KEY);
   const wasSaved = R.contains(list, current);
-  writeJSON(SAVED_KEY, R.toggle(list, current, SAVED_LIMIT));
+  if (!wasSaved && list.length >= SAVED_LIMIT) {
+    setNotice("Saved is full. Remove an entry before saving another.");
+    return;
+  }
+  if (!writeJSON(SAVED_KEY, R.toggle(list, current, SAVED_LIMIT))) {
+    setNotice("Storage unavailable. Your changes could not be saved.");
+    return;
+  }
+  setNotice("");
   updateReaderUI();
   announce(wasSaved ? `Removed ${current.title} from Saved.` : `Saved ${current.title}.`);
 }
@@ -468,6 +478,11 @@ function wireLibrary() {
 
   // Another tab saved or unsaved the entry this tab is showing.
   window.addEventListener("storage", (event) => {
+    if (event.key === RECENT_KEY && event.newValue === "[]") {
+      backStack.length = 0;
+      updateReaderUI();
+      if (shelf.open) renderShelf();
+    }
     if (event.key === SAVED_KEY || event.key === null) updateReaderUI();
   });
 }
@@ -532,7 +547,7 @@ async function toggleExplore() {
 /* ------------------------------------------------------------- fetch -- */
 
 async function fetchJSON(url) {
-  const res = await fetch(url, { cache: "no-store" });
+  const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(12000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
@@ -666,7 +681,7 @@ async function coldStart() {
     return false;
   }
   const last = readLast();
-  if (last) show(last, { stale: true });
+  if (last && R.languageOf(last.url) === settings.language) show(last, { stale: true });
   else setStatus(offline ? "offline" : "failed");
   return false;
 }
@@ -816,7 +831,7 @@ function wireSettings() {
     // and any refill still in flight drops its batch (see R.refill).
     if (R.contentKey(previous) === R.contentKey(next)) return;
     writeQueue([]);
-    if (previous.language !== next.language) localStorage.removeItem(LAST_KEY);
+    localStorage.removeItem(LAST_KEY);
     // The current entry stays up until its replacement arrives.
     runColdStart();
   });
@@ -860,7 +875,7 @@ function boot() {
   // and a warm queue paints in this same turn. Nothing awaits before it.
   applyTheme(readSettings().theme);
   const last = readLast();
-  if (last) backStack.push(last);
+  if (last && !historyPaused() && R.languageOf(last.url) === readSettings().language) backStack.push(last);
   const warm = advance();
 
   wireViewer();
@@ -877,7 +892,12 @@ function boot() {
   el("notice-retry").addEventListener("click", showNext);
   updateStatsUI();
 
-  if (warm) {
+  if (!warm && last && R.languageOf(last.url) === readSettings().language) {
+    show(last, { stale: true });
+    topUp().then(() => {
+      if (currentStale && readQueue().length) setNotice("");
+    });
+  } else if (warm) {
     // Painted from cache. Refill in the background, off the critical path.
     preloadAhead();
     topUp();
@@ -899,7 +919,7 @@ function boot() {
     }
     if (e.key !== "r" && e.key !== "R") return;
     if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (el("viewer").open || el("shelf").open) return; // R never acts behind a dialog
+    if (el("viewer").open || el("shelf").open || !el("settings-panel").hidden) return; // R never acts behind a dialog
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
     e.preventDefault();
     showNext();
