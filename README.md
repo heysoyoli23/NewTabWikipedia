@@ -7,7 +7,7 @@ A small monorepo for two ways to discover a random Wikipedia article:
 
 Both follow the Barbechero design system — see `docs/design-system.md`.
 
-[Privacy and support](docs/privacy.md) · [Release checklist](docs/release.md)
+[Privacy and support](docs/privacy.md) · [Launch tracker](docs/launch-checklist.md)
 
 ## Repository layout
 
