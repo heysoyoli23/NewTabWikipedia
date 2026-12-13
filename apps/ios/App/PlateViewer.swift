@@ -30,6 +30,13 @@ struct PlateViewer: View {
                         .padding(16)
                 }
                 Spacer()
+                if let page = MediaCredit.filePage(for: article.imageURL) {
+                    Link("Image credits & license ↗", destination: page)
+                        .font(.footnote)
+                        .foregroundStyle(palette.accent)
+                        .padding(12)
+                        .background(palette.paper)
+                }
                 Text(article.description.isEmpty ? article.title : article.description)
                     .font(.mono(10))
                     .tracking(1.2)

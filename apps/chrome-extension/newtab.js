@@ -274,6 +274,7 @@ const preloaded = new Set();
 
 function preloadAhead() {
   for (const entry of R.preloadTargets(readQueue(), preloaded, PRELOAD_AHEAD)) {
+    if (!commonsFilePage(entry.thumbnail)) continue;
     preloaded.add(R.idOf(entry));
     new Image().src = plateSrc(entry);
   }
@@ -309,7 +310,9 @@ function render(entry, { stale = false } = {}) {
   const button = el("plate-btn");
   current = entry;
   currentStale = stale;
-  if (entry.thumbnail) {
+  const credit = commonsFilePage(entry.thumbnail);
+  if (credit) {
+    el("plate-credit").href = credit;
     img.classList.remove("fade-in");
     img.src = plateSrc(entry);
     img.alt = entry.description || entry.title;
