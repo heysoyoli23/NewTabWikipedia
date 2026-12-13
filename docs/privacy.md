@@ -1,0 +1,25 @@
+# Folio Walk privacy and support
+
+Folio Walk shows excerpts from Wikipedia™ in a Chrome new tab, an iOS reader and an iOS widget. You can use it without a Folio Walk account. The project runs no analytics service, advertising network or article proxy.
+
+## On your device
+
+The extension stores preferences, recent article data, queued entries and reading counters in this Chrome profile. The iOS app and its widget share preferences and cached content through an App Group. Reading lists and history, where enabled, stay in local app or browser storage. Folio Walk has no account sync. Your device or browser may include local data in backups.
+
+Remove the extension to remove its local storage. On iOS, delete the app to remove its app data rather than offloading it. Your browser history, downloads and backups have their own controls.
+
+## Network requests
+
+The clients contact Wikipedia and Wikimedia directly for articles, images and related information. Requests can run in the background for preloading and widget refresh. They can reveal the chosen language, selected topics, article identifiers, requested images and standard connection information such as your IP address. Chrome sends search text for custom categories as you type, even if you do not apply the result. Local reading counters and entire reading lists are never sent to a Folio Walk server.
+
+See the [Wikimedia privacy policy](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy). Opening a link, using a share destination or visiting GitHub for support subjects that interaction to the destination’s policies.
+
+## Help and contact
+
+For installation and troubleshooting, see the [project guide](../README.md). To contact the maintainer, [open a support issue](https://github.com/itstemo/NewTabWikipedia/issues/new). Issues are public. Leave out personal details, reading history and sensitive screenshots.
+
+## Credits
+
+Shortened article excerpts are by Wikipedia contributors and shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Open the original article and its history for attribution and additional terms. Media have separate licenses. Spectral and IBM Plex Mono are distributed with their Open Font License notices.
+
+Wikipedia is a trademark of the Wikimedia Foundation. Folio Walk uses the name to identify the source of its articles under the [developer guidelines](https://foundation.wikimedia.org/wiki/Legal:Wikimedia_Developer_App_Guidelines). Folio Walk is independent and has no affiliation with or endorsement from the Wikimedia Foundation.

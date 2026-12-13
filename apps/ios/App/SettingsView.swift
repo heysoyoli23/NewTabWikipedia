@@ -18,6 +18,15 @@ struct SettingsView: View {
                     sections
                     widget
                     progress
+                    VStack(alignment: .leading, spacing: 10) {
+                        heading("FOLIO WALK")
+                        Text("Shortened excerpts from Wikipedia™ contributors. Open an entry for its source and history. Independent of the Wikimedia Foundation.")
+                        Link("CC BY-SA 4.0", destination: URL(string: "https://creativecommons.org/licenses/by-sa/4.0/")!)
+                        Link("Privacy and support", destination: URL(string: "https://github.com/itstemo/NewTabWikipedia/blob/master/docs/privacy.md")!)
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(palette.muted)
+                    .tint(palette.accent)
                 }
                 .padding(24)
             }
