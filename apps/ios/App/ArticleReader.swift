@@ -83,9 +83,9 @@ struct ArticleBody: View {
         Button {
             withAnimation(.easeOut(duration: 0.2)) { exploring.toggle() }
         } label: {
-            label(exploring ? "EXPLORE  ↑" : "EXPLORE  ↓", color: palette.muted)
+            label(exploring ? "EXPLORE MORE  ↑" : "EXPLORE MORE  ↓", color: palette.muted)
         }
-        .accessibilityLabel("Explore sections")
+        .accessibilityLabel("Explore more")
         .accessibilityValue(exploring ? "Expanded" : "Collapsed")
     }
 
