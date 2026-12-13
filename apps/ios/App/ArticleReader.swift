@@ -13,21 +13,27 @@ struct ArticleBody: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+            HeadlineText(
+                text: article.title,
+                font: UIFont(name: "Spectral-SemiBold", size: titleSize)
+                    ?? .systemFont(ofSize: titleSize, weight: .semibold),
+                color: palette.ink,
+                lineHeight: 1.1,
+                tracking: -0.012
+            )
+            .padding(.bottom, article.description.isEmpty ? 22 : 10)
+
             if !article.description.isEmpty {
                 Text(article.description)
-                    .font(Font.serifItalic(15))
-                    .foregroundStyle(palette.muted)
-                    .padding(.bottom, 10)
+                    .font(Font.serifItalic(16))
+                    .tracking(0.1)
+                    .lineSpacing(2)
+                    .foregroundStyle(palette.secondary)
+                    .padding(.bottom, 22)
             }
 
-            Text(article.title)
-                .font(.serif(titleSize, weight: .semibold))
-                .foregroundStyle(palette.ink)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.bottom, 22)
-
             Rectangle()
-                .fill(palette.ruleStrong)
+                .fill(palette.rule)
                 .frame(height: 1)
                 .padding(.bottom, 20)
                 .accessibilityHidden(true)
@@ -42,8 +48,9 @@ struct ArticleBody: View {
 
             Text(article.extract)
                 .font(.serif(17.5))
-                .lineSpacing(11)
-                .foregroundStyle(palette.ink)
+                .lineSpacing(1.5)
+                .tracking(0.1)
+                .foregroundStyle(palette.text)
                 .textSelection(.enabled)
 
             actions
@@ -70,34 +77,47 @@ struct ArticleBody: View {
     private var actions: some View {
         let saved = store.isSaved(article)
         return VStack(alignment: .leading, spacing: 18) {
-            Button { open(article.url) } label: {
-                label("READ THE FULL ENTRY  →", color: palette.accent, underline: true)
-            }
-            .accessibilityLabel("Read the full entry")
-            .accessibilityHint("Opens the article on Wikipedia")
+            HStack(spacing: 0) {
+                Button { open(article.url) } label: {
+                    label("READ ON WIKIPEDIA  →", color: palette.accent, underline: true)
+                }
+                .accessibilityLabel("Read on Wikipedia")
+                .accessibilityHint("Opens the article on Wikipedia")
+                .layoutPriority(1)
 
-            HStack(spacing: 28) {
+                Spacer(minLength: 8)
+
                 Button { store.toggleSaved(article) } label: {
-                    label(saved ? "SAVED" : "SAVE", color: saved ? palette.accent : palette.muted)
+                    icon(saved ? "bookmark.fill" : "bookmark", color: saved ? palette.accent : palette.muted)
                 }
                 .accessibilityLabel(saved ? "Saved" : "Save")
                 .accessibilityHint(saved ? "Removes this article from Saved" : "Keeps this article in your library")
                 .accessibilityAddTraits(saved ? .isSelected : [])
 
                 ShareLink(item: article.url, subject: Text(article.title)) {
-                    label("SHARE", color: palette.muted)
+                    icon("square.and.arrow.up", color: palette.muted)
                 }
                 .accessibilityLabel("Share")
-
-                Button {
-                    withAnimation(.easeOut(duration: 0.2)) { exploring.toggle() }
-                } label: {
-                    label(exploring ? "EXPLORE  ↑" : "EXPLORE  ↓", color: palette.muted)
-                }
-                .accessibilityLabel("Explore sections")
-                .accessibilityValue(exploring ? "Expanded" : "Collapsed")
             }
+
+            Button {
+                withAnimation(.easeOut(duration: 0.2)) { exploring.toggle() }
+            } label: {
+                label(exploring ? "EXPLORE  ↑" : "EXPLORE  ↓", color: palette.muted)
+            }
+            .accessibilityLabel("Explore sections")
+            .accessibilityValue(exploring ? "Expanded" : "Collapsed")
         }
+    }
+
+    /// The top bar's 15 pt symbols. Right-aligned in the hit area so the
+    /// share glyph lands on the measure's right edge, under the rule's end.
+    private func icon(_ symbol: String, color: Color) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: 15))
+            .foregroundStyle(color)
+            .frame(width: 44, height: 44, alignment: .trailing)
+            .contentShape(Rectangle())
     }
 
     private func label(_ text: String, color: Color, underline: Bool = false) -> some View {
@@ -309,13 +329,6 @@ struct ArticleReaderSheet: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbarBackground(palette.paper, for: .navigationBar)
                 .toolbar {
-                    ToolbarItem(placement: .principal) {
-                        Text("WIKIPEDIA")
-                            .font(.mono(11, weight: .medium))
-                            .tracking(2)
-                            .foregroundStyle(palette.muted)
-                            .accessibilityHidden(true)
-                    }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("Done") { dismiss() }
                             .font(.mono(13))
